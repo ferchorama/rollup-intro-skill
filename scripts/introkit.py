@@ -508,6 +508,28 @@ def apply_asset_defaults(proj: dict) -> dict:
     return proj
 
 
+def resolve_music(name: str | None) -> str | None:
+    """A cue name (`pressure`), a file name, or a path -> a real path.
+
+    The soundtrack library lives in assets/music/cues/ with a measured manifest; music.py
+    owns the mapping. Anything that does not match a cue is returned untouched so a plain
+    path still works, and a cue name that matches nothing fails loudly there.
+    """
+    if not name:
+        return name
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import music as _music
+        return str(_music.resolve(name))
+    except SystemExit:
+        raise
+    except Exception:
+        return name   # library missing or untouched env: keep the old behaviour
+    finally:
+        if str(Path(__file__).resolve().parent) in sys.path:
+            sys.path.remove(str(Path(__file__).resolve().parent))
+
+
 def sniff_raw(path: str, fmt: str | None) -> str | None:
     """Explicit *_format wins. Otherwise a file with a real container header (WAV, MP3/ID3,
     FLAC, Ogg, MP4/M4A) decodes normally, and a headerless file is read as s16le 44.1 kHz
@@ -1567,6 +1589,9 @@ def cmd_build(a) -> None:
 
     proj["src"] = rp(proj["src"])
     apply_asset_defaults(proj)   # bundled files fill whatever the project leaves out (absolute already)
+    # a cue name (`pressure`) becomes its path here, before rp() resolves it against the
+    # project folder; --music on the CLI is the per-run override of the project's choice
+    proj["music"] = resolve_music(getattr(a, "music", None) or proj.get("music"))
     for k in ("music", "logo", "fonts_dir"):
         if proj.get(k):
             proj[k] = rp(proj[k])
@@ -2933,6 +2958,10 @@ def main(argv=None):
     b.add_argument("--fonts", default=None, help="font folder (else project fonts_dir, "
                                                   "INTROKIT_FONTS, OS font folders)")
     b.add_argument("--keep-overlay", action="store_true")
+    b.add_argument("--music", default=None, metavar="CUE",
+                   help="soundtrack for this render: a cue key (see `scripts/music.py --list`), "
+                        "a cue file name, or a path to your own audio. Overrides the project's "
+                        "music for this run only")
     b.add_argument("--audio-only", "--dry-run", dest="audio_only", action="store_true",
                    help="dry run: print bed level, auto-duck and per-shot speech/music gap; render nothing")
     b.add_argument("--upscale", action="store_true",
@@ -3023,6 +3052,9 @@ def main(argv=None):
                                                 "sets.json has out_dir, else <source video folder>\\intros\\work)")
     ab.add_argument("--structure", default=None,
                     help="expected beat speakers, comma-separated (guest always first), e.g. guest,andy,robbie,guest")
+    ab.add_argument("--music", default=None, metavar="CUE",
+                    help="soundtrack cue for this set (see `scripts/music.py --list`), a cue file "
+                         "name, or a path. Written into the project; omit for the bundled bed")
     ab.set_defaults(func=sk.cmd_assemble)
 
     rt = dev(sub.add_parser("retime", help="B2 caption retime: padded-span ASR (0.5 s before / 0.8 s after), "

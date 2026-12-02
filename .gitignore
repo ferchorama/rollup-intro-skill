@@ -45,9 +45,11 @@ build/
 
 # ---- media: sources, renders, generated audio --------------
 # Deliverables are libx264 CRF 15 MP4s; session sources are huge.
-# .mp3 (the bundled music bed) and .raw (the bundled SFX) are NOT
-# matched, so assets/music and assets/sfx stay tracked. Neither
-# is .onnx, so the YuNet face model under assets/models/ is kept.
+# Neither .mp3 (the bundled bed and the cue library) nor .raw (the
+# bundled SFX) nor .onnx (the YuNet face model) is matched here, so
+# assets/music, assets/music/cues and assets/models stay tracked.
+# The cue library ships as 320 kbps MP3, not WAV, precisely so it
+# does not need a whitelist rule.
 *.mp4
 *.mov
 *.mkv

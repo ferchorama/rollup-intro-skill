@@ -755,6 +755,10 @@ def cmd_assemble(a) -> None:
     for k in ("avoid", "speakers", "allow_top_touch", "frame_bounds", "structure", "upscale"):
         if k in SP:
             proj[k] = SP[k]
+    # soundtrack choice: --music wins, then sets.json, then the bundled default
+    music = a.music or SP.get("music")
+    if music:
+        proj["music"] = ik.resolve_music(music)
     if structure:
         proj["structure"] = parse_structure(structure)
     pp, wp = out_dir / f"project_{a.set_name}.json", out_dir / f"words_{a.set_name}.json"

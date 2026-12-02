@@ -49,6 +49,12 @@ upscaling is **on by default** (`--no-upscale` to skip). Confirm with `introkit.
 The skill ships its own **music bed, SFX, logo and fonts** in `assets/` (`ASSETS.md`).
 Projects use them unless they override `music`, `sfx.*`, `logo` or `fonts_dir`.
 
+**Eight soundtracks ship in `assets/music/cues/`** and are picked by name, so the bed is a
+choice rather than a constant: `pressure`, `bulletin`, `ascension`, `pursuit`, `broadcast`,
+`dispatch`, `cue-30`, `stem`. See `references/soundtracks.md` for the measured comparison,
+`scripts/music.py --list` for the table, and either `assemble --music <cue>` (once, on the
+project) or `build --music <cue>` (per run). Omitting it keeps the pre-library bed.
+
 ## When transcription is needed
 
 | Situation | Transcribe? |
@@ -484,7 +490,9 @@ and keep the picture. Speech stays at unity gain; music ducking stays gentle (ru
 - `RULES.md` — running rules 000-049, read first
 - `references/glossary.md` — crypto tickers and names; `scripts/glossary.py` to check captions
 - `TOOLS.md` — setup (uv, one folder), ffmpeg per OS, hardware tiers, CPU costs
-- `ASSETS.md` — bundled music, SFX, logo, fonts; provenance
+- `ASSETS.md` - bundled music, SFX, logo, fonts; provenance
+- `references/soundtracks.md` - the eight soundtrack cues compared (measured), how to pick
+  and how to set one; `scripts/music.py --list | --pick | --set`
 - `references/line-selection.md` — what makes a line usable, hook compliance, out-points
 - `references/pipeline.md` — stage-by-stage commands and file contracts
 - `references/design-system.md` — type sizes, paging, colour, layout, scrim maths
