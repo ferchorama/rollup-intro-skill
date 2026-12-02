@@ -1,16 +1,17 @@
 # ============================================================
-#  rollup-intro skill
-#  Tracked on purpose: SKILL/RULES/TOOLS docs, references/,
-#  scripts/*.py, requirements*.txt, setup.*, and every file in
-#  assets/ (fonts, logo, music, sfx, models/ + licences).
+#  rollup-cold-intro skill  (ferchorama/rollup-intro-skill)
+#  Tracked on purpose: SKILL/RULES/TOOLS/ASSETS docs, README,
+#  references/, scripts/*.py, requirements*.txt, pyproject.toml,
+#  uv.lock, setup.*, .env.example, and every file in assets/
+#  (fonts, logo, music, sfx, models/ + licences).
 #  Everything below is machine-local, generated, or a backup.
 # ============================================================
 
 # ---- one-folder tool environment (setup.ps1 / setup.sh) -----
-# ~9.6 GB: uv, uv-managed CPython, venv, Whisper model, HF cache,
-# portable ffmpeg. Rebuilt by setup, never committed.
-# Default location is <skill>/.rollup-intro-env ; ROLLUP_INTRO_HOME
-# may point elsewhere (nothing to ignore then).
+# ~9.6 GB: uv, uv-managed CPython, the venv, the Whisper model,
+# the HF cache and a portable ffmpeg. Rebuilt by setup, never
+# committed. Default location is <skill>/.rollup-intro-env ;
+# ROLLUP_INTRO_HOME may point elsewhere (nothing to ignore then).
 .rollup-intro-env/
 rollup-intro-env/
 
@@ -31,7 +32,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.uv-cache/
 .pyre/
+.python-version
 .coverage
 .coverage.*
 htmlcov/
@@ -42,8 +45,9 @@ build/
 
 # ---- media: sources, renders, generated audio --------------
 # Deliverables are libx264 CRF 15 MP4s; session sources are huge.
-# .mp3 (bundled music bed) and .raw (bundled SFX) are NOT matched,
-# so assets/ music and sfx stay tracked.
+# .mp3 (the bundled music bed) and .raw (the bundled SFX) are NOT
+# matched, so assets/music and assets/sfx stay tracked. Neither
+# is .onnx, so the YuNet face model under assets/models/ is kept.
 *.mp4
 *.mov
 *.mkv
@@ -117,6 +121,6 @@ Thumbs.db
 ehthumbs.db
 desktop.ini
 
+# ---- legacy tool envs --------------------------------------
 .tools/
 .venv/
-
