@@ -1,0 +1,29 @@
+# Source files are LF; assets are binary.
+#
+# Without this, a Windows editor or `Set-Content` rewrites a tracked file with CRLF and git
+# reports every line as changed: a 3-line change to introkit.py once showed as 3112
+# insertions / 3112 deletions. The other Rollup skills carry the same file for that reason.
+#
+# `*.ps1` is deliberately excluded: PowerShell is happy either way and the committed
+# entry points are CRLF, so normalising them would add churn for no benefit.
+* text=auto eol=lf
+*.ps1 -text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.mp3 binary
+*.m4a binary
+*.raw binary
+*.onnx binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
