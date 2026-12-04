@@ -1154,7 +1154,8 @@ def timeline(proj: dict) -> list:
 # "the way to make them"). The bed sits at -26 dB RMS (was -20), each shot gets its own duck depth with 180 ms
 # cosine ramps, auto-solved so active speech is DUCK_GAP_DB over the bed in every shot and DUCK_FINAL_GAP_DB under
 # the final guest line (harder duck on the button). Project keys override: music_rms_db, duck_auto (false = fixed
-# 0.72 unless a shot sets duck), duck_gap_db, duck_final_gap_db, duck_ramp_ms; a shot's explicit `duck` is kept.
+# 0.72 unless a shot sets duck; duck_base 0 + per-shot duck 0 = no ducking, constant bed),
+# duck_gap_db, duck_final_gap_db, duck_ramp_ms; a shot's explicit `duck` is kept.
 MUSIC_RMS_DB = -26.0
 DUCK_BASE = 0.72
 DUCK_GAP_DB = 10.6
@@ -1319,13 +1320,13 @@ def stage_audio(proj, ff, work: Path, audio_only: bool = False) -> Path:
 
     def build_depth(dmap):
         """Per-shot depth with cosine ramps around each shot (B2 _build.py, identical numbers)."""
-        depth = np.full(N, DUCK_BASE, np.float32)
+        depth = np.full(N, float(proj.get("duck_base", DUCK_BASE)), np.float32)
         for a, b, _, _, si in gspans:
             d = dmap.get(si)
             if d is None:
                 continue
             i0, i1 = int(a * SR), int(b * SR)
-            target, base = float(d), DUCK_BASE
+            target, base = float(d), float(proj.get("duck_base", DUCK_BASE))
             depth[i0:i1] = target
             a0 = max(0, i0 - ramp); n_in = i0 - a0
             if n_in:
